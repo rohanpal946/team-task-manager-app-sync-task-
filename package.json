@@ -1,0 +1,25 @@
+{
+  "name": "team-task-manager",
+  "version": "1.0.0",
+  "description": "Premium, lightweight full-stack team task manager built with Node.js, Express, SQLite, and vanilla HTML/CSS/JS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "task-manager",
+    "express",
+    "sqlite",
+    "vanilla-css"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "sqlite3": "^5.1.7"
+  }
+}

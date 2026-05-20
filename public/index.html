@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Team Task Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <!-- SVG Logo -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span class="gradient-text">SyncTask</span>
+      </div>
+
+      <nav style="flex: 1;">
+        <ul class="sidebar-menu">
+          <li class="menu-item active" id="menu-dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </li>
+          <li class="menu-item" id="menu-board">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18V6H8v12h8zM3 18V6h5v12H3zm13 0v-4h5v4h-5z"/></svg>
+            Kanban Board
+          </li>
+          <li class="menu-item" id="menu-projects">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Projects List
+          </li>
+          <li class="menu-item" id="menu-team">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Team Roster
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar profile footer -->
+      <div class="sidebar-profile">
+        <div class="profile-avatar" id="user-avatar">U</div>
+        <div class="profile-info">
+          <div class="profile-name" id="user-name">Loading...</div>
+          <div class="profile-role" id="user-role">Member</div>
+        </div>
+        <!-- Logout icon -->
+        <div class="logout-icon" id="logout-btn" title="Sign Out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <main class="main-content">
+      <!-- Top header bar -->
+      <div class="top-bar">
+        <div class="page-title" id="page-title-label">Dashboard Overview</div>
+        
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <!-- Project Switcher -->
+          <div id="project-switcher-container" style="display: flex; align-items: center; gap: 10px;">
+            <label for="global-project-select" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">Active Project:</label>
+            <select id="global-project-select" class="project-selector">
+              <option value="">-- Select Project --</option>
+            </select>
+          </div>
+
+          <!-- Quick Actions -->
+          <button class="btn btn-primary btn-sm admin-only" id="quick-create-task-btn">+ Task</button>
+        </div>
+      </div>
+
+      <!-- App Main Content Body -->
+      <div class="content-body">
+        
+        <!-- ==================== VIEW: DASHBOARD ==================== -->
+        <section class="view-section active" id="view-dashboard">
+          <!-- Stats Panel Grid -->
+          <div class="dashboard-stats">
+            <div class="stat-card glass-panel total">
+              <div class="stat-label">Total Tasks</div>
+              <div class="stat-value" id="stat-total-tasks">0</div>
+            </div>
+            <div class="stat-card glass-panel progress">
+              <div class="stat-label">In Progress</div>
+              <div class="stat-value" id="stat-progress-tasks">0</div>
+            </div>
+            <div class="stat-card glass-panel completed">
+              <div class="stat-label">Completed</div>
+              <div class="stat-value" id="stat-completed-tasks">0</div>
+            </div>
+            <div class="stat-card glass-panel overdue">
+              <div class="stat-label">Overdue Tasks</div>
+              <div class="stat-value" id="stat-overdue-tasks">0</div>
+            </div>
+          </div>
+
+          <!-- Secondary Dashboard sub-grid -->
+          <div class="dashboard-grid">
+            <!-- Left panel: Task status metrics chart -->
+            <div class="dashboard-panel glass-panel">
+              <div class="panel-header">
+                <h3 class="panel-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  Completion Metrics
+                </h3>
+              </div>
+              <div class="chart-container">
+                <div class="progress-ring">
+                  <svg width="150" height="150">
+                    <defs>
+                      <linearGradient id="chartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#a855f7" />
+                        <stop offset="100%" stop-color="#6366f1" />
+                      </linearGradient>
+                    </defs>
+                    <circle class="background" cx="75" cy="75" r="70" />
+                    <circle class="bar" id="stat-chart-ring" cx="75" cy="75" r="70" />
+                  </svg>
+                  <div class="progress-percentage" id="stat-chart-text">0%</div>
+                </div>
+                <div style="margin-top: 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+                  of project tasks are completed successfully
+                </div>
+              </div>
+            </div>
+
+            <!-- Right panel: Urgent/Overdue activity tasks list -->
+            <div class="dashboard-panel glass-panel">
+              <div class="panel-header">
+                <h3 class="panel-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  Urgent & Overdue Attention
+                </h3>
+              </div>
+              <div class="recent-tasks-list" id="urgent-tasks-container">
+                <!-- Javascript will render cards here -->
+                <div style="color: var(--text-muted); text-align: center; padding-top: 40px;">No urgent or overdue tasks found.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: KANBAN BOARD ==================== -->
+        <section class="view-section" id="view-board">
+          <div class="kanban-board-wrapper">
+            <div class="kanban-board-header">
+              <div>
+                <h2 id="board-project-name" style="font-size: 1.4rem; margin-bottom: 4px;">Apollo Campaign</h2>
+                <p id="board-project-desc" style="color: var(--text-muted); font-size: 0.9rem;">Workspace and tasks for track launch...</p>
+              </div>
+
+              <div class="board-actions">
+                <div class="board-filters">
+                  <select id="filter-priority" class="project-selector" style="font-size: 0.85rem;">
+                    <option value="ALL">All Priorities</option>
+                    <option value="HIGH">High Priority</option>
+                    <option value="MEDIUM">Medium Priority</option>
+                    <option value="LOW">Low Priority</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm admin-only" id="create-task-board-btn">+ Create Task</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kanban column container -->
+            <div class="board-container">
+              <!-- Column: TODO -->
+              <div class="kanban-column" data-status="TODO">
+                <div class="column-header todo">
+                  <span class="column-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>
+                    To Do
+                  </span>
+                  <span class="column-count" id="count-todo">0</span>
+                </div>
+                <div class="column-cards-container" id="cards-todo">
+                  <!-- Task card slots -->
+                </div>
+              </div>
+
+              <!-- Column: IN_PROGRESS -->
+              <div class="kanban-column" data-status="IN_PROGRESS">
+                <div class="column-header progress">
+                  <span class="column-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    In Progress
+                  </span>
+                  <span class="column-count" id="count-progress">0</span>
+                </div>
+                <div class="column-cards-container" id="cards-progress">
+                  <!-- Task card slots -->
+                </div>
+              </div>
+
+              <!-- Column: IN_REVIEW -->
+              <div class="kanban-column" data-status="IN_REVIEW">
+                <div class="column-header review">
+                  <span class="column-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    In Review
+                  </span>
+                  <span class="column-count" id="count-review">0</span>
+                </div>
+                <div class="column-cards-container" id="cards-review">
+                  <!-- Task card slots -->
+                </div>
+              </div>
+
+              <!-- Column: DONE -->
+              <div class="kanban-column" data-status="DONE">
+                <div class="column-header done">
+                  <span class="column-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Completed
+                  </span>
+                  <span class="column-count" id="count-done">0</span>
+                </div>
+                <div class="column-cards-container" id="cards-done">
+                  <!-- Task card slots -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: PROJECTS ==================== -->
+        <section class="view-section" id="view-projects">
+          <div class="projects-header-actions">
+            <button class="btn btn-primary admin-only" id="create-project-btn">+ Add New Project</button>
+          </div>
+
+          <div class="projects-grid" id="projects-list-container">
+            <!-- Dynamic project cards -->
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: TEAM ROSTER ==================== -->
+        <section class="view-section" id="view-team">
+          <div class="team-container glass-panel">
+            <div class="team-list-header">
+              <div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 4px;">Project Team Directory</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Manage members and authorization levels for this project.</p>
+              </div>
+
+              <button class="btn btn-primary btn-sm admin-only" id="add-member-btn">+ Add Member</button>
+            </div>
+
+            <table class="members-table">
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>System Role</th>
+                  <th>Project Position</th>
+                  <th class="admin-only" style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="team-members-list">
+                <!-- Javascript will list members here -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: TASK DETAIL ==================== -->
+  <div class="modal-overlay" id="modal-task-detail">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 id="task-detail-title" style="font-size: 1.25rem;">Task details</h3>
+        <span class="modal-close" id="close-detail-modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </span>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <span class="badge" id="task-detail-priority">MEDIUM</span>
+      </div>
+
+      <div class="task-detail-grid">
+        <div>
+          <div class="detail-label">Description</div>
+          <div class="detail-value" id="task-detail-desc" style="white-space: pre-line; line-height: 1.5; color: var(--text-muted);">
+            No description provided.
+          </div>
+        </div>
+
+        <div>
+          <div class="detail-label">Status Track</div>
+          <!-- Members and Admin can update task status -->
+          <div class="detail-value">
+            <select id="task-detail-status" class="detail-status-select">
+              <option value="TODO">To Do</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="IN_REVIEW">In Review</option>
+              <option value="DONE">Completed</option>
+            </select>
+          </div>
+
+          <div class="detail-label">Due Date</div>
+          <div class="detail-value" id="task-detail-due" style="font-weight: 500;">No Limit</div>
+
+          <div class="detail-label">Assigned To</div>
+          <div class="detail-value" id="task-detail-assignee" style="font-weight: 500;">Unassigned</div>
+
+          <div class="detail-label">Created By</div>
+          <div class="detail-value" id="task-detail-creator" style="font-size: 0.85rem; color: var(--text-muted);">Admin</div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--surface-border); padding-top: 20px;">
+        <button class="btn btn-danger btn-sm admin-only" id="delete-task-action">Delete Task</button>
+        <button class="btn btn-primary btn-sm" id="save-task-detail-btn" style="margin-left: auto;">Save Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CREATE PROJECT ==================== -->
+  <div class="modal-overlay" id="modal-create-project">
+    <div class="modal-card glass-panel" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>Create New Project</h3>
+        <span class="modal-close" id="close-project-modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </span>
+      </div>
+
+      <form id="form-create-project">
+        <div class="form-group">
+          <label for="project-name">Project Title</label>
+          <input type="text" id="project-name" class="form-control" placeholder="e.g. Website Overhaul" required>
+        </div>
+        <div class="form-group">
+          <label for="project-desc">Description</label>
+          <textarea id="project-desc" class="form-control" placeholder="Core objectives, scopes, and details..." rows="3" style="resize: none;"></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancel-project-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Launch Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CREATE TASK ==================== -->
+  <div class="modal-overlay" id="modal-create-task">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3>Create Task</h3>
+        <span class="modal-close" id="close-task-modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </span>
+      </div>
+
+      <form id="form-create-task">
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" class="form-control" placeholder="e.g. Design UI prototypes" required>
+        </div>
+        <div class="form-group">
+          <label for="task-desc">Task Description</label>
+          <textarea id="task-desc" class="form-control" placeholder="Specific guidelines and steps..." rows="3" style="resize: none;"></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" class="form-control">
+              <option value="LOW">Low</option>
+              <option value="MEDIUM" selected>Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-due">Due Date</label>
+            <input type="date" id="task-due" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="task-assignee">Assignee</label>
+          <select id="task-assignee" class="form-control">
+            <option value="">Unassigned</option>
+          </select>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancel-task-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD TEAM MEMBER ==================== -->
+  <div class="modal-overlay" id="modal-add-member">
+    <div class="modal-card glass-panel" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3>Add Team Member</h3>
+        <span class="modal-close" id="close-member-modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </span>
+      </div>
+
+      <form id="form-add-member">
+        <div style="margin-bottom: 16px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">
+          The user must have already registered an account in the system to be added to this project's team workspace.
+        </div>
+        <div class="form-group">
+          <label for="member-email">Registered Email</label>
+          <input type="email" id="member-email" class="form-control" placeholder="user@company.com" required>
+        </div>
+        <div class="form-group">
+          <label for="member-role">Project Position (Access)</label>
+          <select id="member-role" class="form-control">
+            <option value="MEMBER">Project Member (Can view & transition tasks)</option>
+            <option value="ADMIN">Project Admin (Full edit access)</option>
+          </select>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancel-member-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add to Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
